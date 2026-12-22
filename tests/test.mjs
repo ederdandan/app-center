@@ -36,3 +36,16 @@ for (const rotulo of ['1 · Gaveta', '2 · Vitrine', '3 · Central']) {
 assert.ok(!html.includes('Prateleiras'), 'layout 4 (prateleiras) fora');
 
 console.log(`OK — ${apps.length} itens, ${apps.filter((a) => a.url).length} com link, 3 layouts.`);
+
+// v1.1.0: layout nos Ajustes, troca de cores, usuário com foto, GoatCounter
+const ajustes = html.slice(html.indexOf('id="ajustes"'), html.indexOf('id="user-dlg"'));
+assert.ok(ajustes.includes('data-layout="1"'), 'layout dentro do menu Ajustes');
+assert.ok(!html.slice(0, html.indexOf('id="chips"')).includes('data-layout'), 'layout fora da tela inicial');
+assert.ok(ajustes.includes('id="accent-row"'), 'troca de cores nos Ajustes');
+assert.ok(html.includes('id="user-btn"'), 'usuário aparece no menu');
+assert.ok(html.includes('id="user-photo"') && html.includes('capture="user"'), 'foto da galeria e da câmera');
+assert.ok(html.includes('data-goatcounter="https://app-center.goatcounter.com/count"'), 'GoatCounter app-center');
+const js = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+assert.ok(js.includes("localStorage.setItem('ac_user'"), 'usuário salvo só no aparelho');
+assert.ok(js.includes("localStorage.setItem('ac_accent'"), 'cor de destaque salva no aparelho');
+console.log('OK v1.1.0 — layout nos Ajustes, cores, usuário com foto e GoatCounter.');

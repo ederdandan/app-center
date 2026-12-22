@@ -14,10 +14,16 @@ cada app cuida do seu, quando tem.
 - Os jogos **não** entram um a um: entra só o **Game Center**, e os
   jogos ficam lá dentro. O Game Center, por sua vez, aponta de volta
   para cá.
-- Três layouts trocáveis na tela inicial: **1 · Gaveta** (grade de
+- Três layouts trocáveis em **Ajustes**: **1 · Gaveta** (grade de
   ícones), **2 · Vitrine** (cartões com descrição, padrão) e
   **3 · Central** (menu por categoria + lista com status). A escolha
   fica salva no aparelho.
+- **Usuário local com foto** no menu (nome + foto da galeria/câmera ou
+  avatar colorido): sem login e sem senha, salvo só no aparelho, apenas
+  para aparecer no menu — não entra em nenhum app.
+- **Troca de cores**: tema (Noite, Claro, DOS Tela Verde) e cor de
+  destaque escolhível nos Ajustes.
+- Contagem de visitas anônima via GoatCounter (`app-center`), sem cookies.
 - Busca e filtro por categoria nos três layouts.
 - PWA instalável e offline (service worker com `apps.json` rede-primeiro,
   para a lista nunca ficar velha).

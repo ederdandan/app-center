@@ -18,10 +18,6 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .hero{background:linear-gradient(120deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
 .hero h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:-.02em}
 .hero p{margin:0 0 16px;color:var(--muted);line-height:1.55;max-width:720px}
-.layout-switch{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.layout-switch span{color:var(--muted);font-weight:700;margin-right:2px}
-.layout-switch button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700}
-.layout-switch button.active{background:var(--accent);color:#1a1400;border-color:var(--accent)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .chips button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:650}
 .chips button.active{background:var(--accent2);border-color:var(--accent2);color:#081018}
@@ -79,3 +75,22 @@ span.open{display:inline-block;background:var(--panel2);color:var(--muted);font-
 .opt-row button.active{background:var(--accent);color:#1a1400;border-color:var(--accent)}
 .sub{color:var(--muted);line-height:1.5}
 .dlg-actions{display:flex;justify-content:flex-end}
+
+/* Usuário local (só para aparecer no menu) */
+.user-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 14px 6px 6px;border-radius:999px;cursor:pointer;font-weight:750;font-size:.95rem;white-space:nowrap}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--accent);overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-xl{width:72px;height:72px;font-size:1.6rem}
+.user-head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.user-head h2{margin:0 0 4px}
+.user-head .sub{margin:0}
+.field input[type="text"]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 14px;font-size:1rem}
+.btn-sm{padding:8px 14px;font-size:.9rem;display:inline-block}
+.btn-danger{color:#ef476f}
+.spacer{flex:1}
+.dlg-actions{gap:8px;align-items:center}
+/* Troca de cores */
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch.active{border-color:var(--text);transform:scale(1.08)}
+@media(max-width:760px){.user-btn .user-name{display:none}.user-btn{padding:5px}}

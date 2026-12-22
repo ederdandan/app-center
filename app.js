@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 let APPS = [];
 let layout = 2;
 let filtro = 'Todos';
@@ -102,12 +102,129 @@ document.querySelectorAll('[data-layout]').forEach((b) =>
     layout = Number(b.dataset.layout);
     try { localStorage.setItem('ac_layout', String(layout)); } catch (e) {}
     render();
+    markOpts();
   }));
 $('q').addEventListener('input', render);
 $('retry').addEventListener('click', () => location.reload());
 
-// Ajustes: tema, fonte, atualização
+
+// Troca de cores (cor de destaque + cor do avatar)
+const CORES = [
+  ['Amarelo', '#ffb703'], ['Laranja', '#fb8500'], ['Vermelho', '#e63946'],
+  ['Rosa', '#f72585'], ['Roxo', '#7209b7'], ['Azul', '#4361ee'],
+  ['Ciano', '#00b4d8'], ['Verde', '#2a9d8f'],
+];
+function montarSwatches(el, atual, aoEscolher) {
+  el.innerHTML = CORES.map(([nome, cor]) =>
+    `<button type="button" class="swatch ${cor === atual ? 'active' : ''}" data-cor="${cor}" title="${nome}" aria-label="${nome}" style="background:${cor}"></button>`).join('');
+  el.querySelectorAll('[data-cor]').forEach((b) =>
+    b.addEventListener('click', () => aoEscolher(b.dataset.cor)));
+}
+function corDestaque() {
+  try { return localStorage.getItem('ac_accent') || '#ffb703'; } catch (e) { return '#ffb703'; }
+}
+function aplicarCorDestaque(cor) {
+  document.documentElement.style.setProperty('--accent', cor);
+  try { localStorage.setItem('ac_accent', cor); } catch (e) {}
+  montarSwatches($('accent-row'), cor, aplicarCorDestaque);
+}
+
+// Usuário local: nome + foto só neste aparelho, sem login/senha,
+// apenas para aparecer no menu. Não entra em nenhum app.
+let usuario = null;
+try { usuario = JSON.parse(localStorage.getItem('ac_user') || 'null'); } catch (e) { usuario = null; }
+let rascunho = null; // {nome, foto, cor} enquanto o diálogo está aberto
+
+function avatarHTML(u, classe) {
+  if (u && u.foto) return `<span class="avatar ${classe || ''}"><img src="${u.foto}" alt=""></span>`;
+  const letra = u && u.nome ? esc(u.nome.trim()[0].toUpperCase()) : '?';
+  const cor = (u && u.cor) || '#4361ee';
+  return `<span class="avatar ${classe || ''}" style="background:${esc(cor)}">${letra}</span>`;
+}
+function renderUsuario() {
+  const btn = $('user-btn');
+  if (usuario && usuario.nome) {
+    btn.innerHTML = avatarHTML(usuario) + `<span class="user-name">${esc(usuario.nome)}</span>`;
+    btn.setAttribute('aria-label', 'Usuário: ' + usuario.nome + ' — editar');
+    $('hero-title').textContent = 'Olá, ' + usuario.nome.split(' ')[0] + '!';
+  } else {
+    btn.innerHTML = avatarHTML(null) + '<span class="user-name">Criar usuário</span>';
+    btn.setAttribute('aria-label', 'Criar usuário');
+    $('hero-title').textContent = 'Todos os apps, num lugar só';
+  }
+}
+function renderPreview() {
+  $('user-preview').outerHTML = avatarHTML(rascunho, 'avatar-xl').replace('class="avatar', 'id="user-preview" class="avatar');
+  $('user-photo-rm').hidden = !(rascunho && rascunho.foto);
+  montarSwatches($('user-color-row'), (rascunho && rascunho.cor) || '#4361ee', (cor) => {
+    rascunho.cor = cor; renderPreview();
+  });
+}
+function abrirUsuario() {
+  rascunho = usuario ? {...usuario} : {nome: '', foto: '', cor: '#4361ee'};
+  $('user-title').textContent = usuario ? 'Seu usuário' : 'Criar usuário';
+  $('user-name').value = rascunho.nome || '';
+  $('user-delete').hidden = !usuario;
+  $('user-error').textContent = '';
+  renderPreview();
+  $('user-dlg').showModal();
+}
+async function fotoComprimida(file) {
+  const bmp = await createImageBitmap(file);
+  const lado = Math.min(bmp.width, bmp.height);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bmp, (bmp.width - lado) / 2, (bmp.height - lado) / 2, lado, lado, 0, 0, 256, 256);
+  return canvas.toDataURL('image/jpeg', 0.85);
+}
+async function aoEscolherFoto(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    rascunho.foto = await fotoComprimida(file);
+    $('user-error').textContent = '';
+  } catch (e) {
+    $('user-error').textContent = 'Não consegui ler essa foto. Tente outra imagem.';
+  }
+  renderPreview();
+}
+$('user-btn').addEventListener('click', abrirUsuario);
+$('user-name').addEventListener('input', (e) => { rascunho.nome = e.target.value; renderPreview(); });
+$('user-photo').addEventListener('change', (e) => aoEscolherFoto(e.target));
+$('user-photo-cam').addEventListener('change', (e) => aoEscolherFoto(e.target));
+$('user-photo-rm').addEventListener('click', () => { rascunho.foto = ''; renderPreview(); });
+document.querySelectorAll('#user-dlg [data-close]').forEach((b) =>
+  b.addEventListener('click', () => $('user-dlg').close()));
+$('user-delete').addEventListener('click', () => {
+  usuario = null;
+  try { localStorage.removeItem('ac_user'); } catch (e) {}
+  renderUsuario();
+  $('user-dlg').close();
+});
+$('user-form').addEventListener('submit', (e) => {
+  const nome = $('user-name').value.trim();
+  if (!nome) {
+    e.preventDefault();
+    $('user-error').textContent = 'Escreva seu nome para criar o usuário.';
+    $('user-name').focus();
+    return;
+  }
+  usuario = {nome, foto: rascunho.foto || '', cor: rascunho.cor || '#4361ee'};
+  try { localStorage.setItem('ac_user', JSON.stringify(usuario)); } catch (err) {
+    $('user-error').textContent = 'A foto ficou grande demais para salvar neste aparelho. Tente outra.';
+    e.preventDefault();
+    return;
+  }
+  renderUsuario();
+});
+
+// Ajustes: layout, tema, cor, fonte, atualização
 function markOpts() {
+  document.querySelectorAll('#layout-row button').forEach((b) =>
+    b.classList.toggle('active', Number(b.dataset.layout) === layout));
+  montarSwatches($('accent-row'), corDestaque(), aplicarCorDestaque);
   const theme = document.documentElement.dataset.theme;
   document.querySelectorAll('#theme-row button').forEach((b) =>
     b.classList.toggle('active', b.dataset.theme === theme));
@@ -146,6 +263,8 @@ $('update-btn').addEventListener('click', async () => {
 
 async function init() {
   $('version').textContent = 'v' + VERSION;
+  aplicarCorDestaque(corDestaque());
+  renderUsuario();
   try {
     const r = await fetch('apps.json', {cache: 'no-cache'});
     if (!r.ok) throw new Error(r.status);

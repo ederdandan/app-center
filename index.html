@@ -16,6 +16,7 @@
 try{
   var t=localStorage.getItem('ac_theme'); if(t)document.documentElement.dataset.theme=t;
   var f=localStorage.getItem('ac_font'); if(f)document.documentElement.style.fontSize=f+'%';
+  var c=localStorage.getItem('ac_accent'); if(c)document.documentElement.style.setProperty('--accent',c);
 }catch(e){}
 </script>
 <link rel="stylesheet" href="style.css">
@@ -30,19 +31,14 @@ try{
     <span class="sr-only">Buscar app</span>
     <input id="q" type="search" placeholder="Buscar app… ex.: PDF, catecismo, molde" autocomplete="off" enterkeyhint="search">
   </label>
+  <button id="user-btn" class="user-btn" type="button" aria-label="Criar usuário"></button>
   <button id="ajustes-btn" class="btn btn-ghost" type="button">Ajustes</button>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <h1>Todos os apps, num lugar só</h1>
+    <h1 id="hero-title">Todos os apps, num lugar só</h1>
     <p>Ferramentas, apps católicos, jogos e sites. A maioria abre direto, sem login e sem instalar nada. Os jogos ficam dentro do <strong>Game Center</strong>.</p>
-    <div class="layout-switch" role="group" aria-label="Layout">
-      <span>Layout</span>
-      <button type="button" data-layout="1">1 · Gaveta</button>
-      <button type="button" data-layout="2">2 · Vitrine</button>
-      <button type="button" data-layout="3">3 · Central</button>
-    </div>
   </section>
 
   <nav id="chips" class="chips" aria-label="Categorias"></nav>
@@ -55,7 +51,7 @@ try{
 </main>
 
 <footer class="footer">
-  <span>App-Center <strong id="version">v1.0.0</strong></span>
+  <span>App-Center <strong id="version">v1.1.0</strong></span>
   <span aria-hidden="true">·</span>
   <a href="https://ederdandan.github.io/game-center/">Game Center</a>
   <span aria-hidden="true">·</span>
@@ -66,12 +62,24 @@ try{
   <form method="dialog">
     <h2 id="aj-title">Ajustes</h2>
     <div class="field">
+      <span>Layout</span>
+      <div class="opt-row" id="layout-row">
+        <button type="button" data-layout="1">1 · Gaveta</button>
+        <button type="button" data-layout="2">2 · Vitrine</button>
+        <button type="button" data-layout="3">3 · Central</button>
+      </div>
+    </div>
+    <div class="field">
       <span>Tema</span>
       <div class="opt-row" id="theme-row">
         <button type="button" data-theme="noite">Noite</button>
         <button type="button" data-theme="claro">Claro</button>
         <button type="button" data-theme="dos">DOS Tela Verde</button>
       </div>
+    </div>
+    <div class="field">
+      <span>Cor de destaque</span>
+      <div class="swatches" id="accent-row" role="group" aria-label="Cor de destaque"></div>
     </div>
     <div class="field">
       <span>Tamanho da fonte</span>
@@ -90,6 +98,49 @@ try{
   </form>
 </dialog>
 
+<dialog id="user-dlg" class="dlg" aria-labelledby="user-title">
+  <form id="user-form" method="dialog" novalidate>
+    <div class="user-head">
+      <div id="user-preview" class="avatar avatar-xl" aria-hidden="true"></div>
+      <div>
+        <h2 id="user-title">Criar usuário</h2>
+        <p class="sub">Só neste aparelho, sem login e sem senha. É só para você aparecer no menu — não entra em nenhum app.</p>
+      </div>
+    </div>
+    <label class="field">
+      <span>Seu nome</span>
+      <input id="user-name" type="text" maxlength="30" autocomplete="name" placeholder="Ex.: Eder">
+    </label>
+    <div class="field">
+      <span>Foto</span>
+      <div class="opt-row">
+        <label class="btn btn-sm">
+          <input id="user-photo" type="file" accept="image/*" hidden>
+          Escolher da galeria
+        </label>
+        <label class="btn btn-sm">
+          <input id="user-photo-cam" type="file" accept="image/*" capture="user" hidden>
+          Tirar foto
+        </label>
+        <button id="user-photo-rm" class="btn btn-sm btn-ghost" type="button" hidden>Remover foto</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Cor do avatar (sem foto)</span>
+      <div class="swatches" id="user-color-row" role="group" aria-label="Cor do avatar"></div>
+    </div>
+    <p id="user-error" class="sub" role="alert"></p>
+    <div class="dlg-actions">
+      <button id="user-delete" class="btn btn-ghost btn-danger" type="button" hidden>Remover usuário</button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" data-close>Cancelar</button>
+      <button class="btn btn-primary" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="app.js" defer></script>
+<!-- Métricas de uso anônimas (GoatCounter, sem cookies). Painel: https://app-center.goatcounter.com -->
+<script data-goatcounter="https://app-center.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
