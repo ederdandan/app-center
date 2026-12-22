@@ -1,7 +1,7 @@
 'use strict';
-const VERSION = 'ac-v4';
+const VERSION = 'ac-v5';
 const SHELL = VERSION + '-shell';
-const FILES = ['./', 'index.html', 'style.css?v=1.1.2', 'app.js?v=1.1.2', 'apps.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css?v=1.1.3', 'app.js?v=1.1.3', 'apps.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
