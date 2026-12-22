@@ -1,7 +1,7 @@
 'use strict';
-const VERSION = 'ac-v5';
+const VERSION = 'ac-v6';
 const SHELL = VERSION + '-shell';
-const FILES = ['./', 'index.html', 'style.css?v=1.1.3', 'app.js?v=1.1.3', 'apps.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css?v=1.2.0', 'app.js?v=1.2.0', 'apps.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apps/imprimolde.png', 'icons/apps/nosso-pdf.png', 'icons/apps/pocketcut.png', 'icons/apps/nossa-arte.png', 'icons/apps/nosso-code.png', 'icons/apps/cifrapalco.png', 'icons/apps/toques-berimbau.svg', 'icons/apps/toonscale.png', 'icons/apps/conversando-catecismo.png', 'icons/apps/estudo-biblico.png', 'icons/apps/liturgia-do-dia.png', 'icons/apps/santo-terco.png', 'icons/apps/sagrada-familia.png', 'icons/apps/catequese-em-cancao.png', 'icons/apps/game-center.png', 'icons/apps/ovba.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

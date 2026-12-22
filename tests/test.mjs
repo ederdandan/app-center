@@ -54,10 +54,20 @@ assert.ok(!html.includes('class="hero"'), 'sem o bloco "Todos os apps, num lugar
 console.log('OK v1.1.1 — bloco inicial removido.');
 
 // v1.1.2: sem mistura pagina nova + script velho
-assert.ok(html.includes('app.js?v=1.1.3') && html.includes('style.css?v=1.1.3'), 'casca com versao na URL');
+assert.ok(html.includes('app.js?v=1.2.0') && html.includes('style.css?v=1.2.0'), 'casca com versao na URL');
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-assert.ok(sw.includes('ac-v5') && !sw.includes('caches.match(e.request).then((r) => r || fetch'), 'SW rede-primeiro para tudo');
+assert.ok(sw.includes('ac-v6') && !sw.includes('caches.match(e.request).then((r) => r || fetch'), 'SW rede-primeiro para tudo');
 console.log('OK v1.1.2 — cache sem mistura de versoes.');
 
 assert.ok(apps.find((a)=>a.nome==='Santo Terço').url.includes('santo-terco'), 'Santo Terço com link pro site');
-console.log('OK v1.1.3 — Santo Terço abrindo o site.');
+console.log('OK v1.2.0 — Santo Terço abrindo o site.');
+
+import { existsSync } from 'node:fs';
+for (const a of apps.filter((a) => a.url)) {
+  assert.ok(a.icone, `${a.nome} com ícone real`);
+  assert.ok(existsSync(new URL('../' + a.icone, import.meta.url)), `arquivo do ícone de ${a.nome} existe`);
+}
+assert.equal(apps.find((a) => a.nome === 'Sagrada Família').url, 'https://ederdandan.github.io/sagrada-familia/');
+const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+assert.ok(css.includes('.badge{') && css.includes('white-space:normal'), 'tags quebram linha em vez de estourar');
+console.log('OK v1.2.0 — ícones reais e tags sem estourar.');

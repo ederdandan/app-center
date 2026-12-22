@@ -10,7 +10,8 @@ cada app cuida do seu, quando tem.
 
 - A lista vive em `apps.json` (fonte única). Para adicionar um app,
   acrescente um item com `nome`, `categoria`, `descricao`, `versao`,
-  `login`, `url` e `cor`.
+  `login`, `url`, `cor` e `icone` (ícone real do app em `icons/apps/`,
+  baixado do manifest/site oficial de cada um; sem ícone, usa as iniciais).
 - Os jogos **não** entram um a um: entra só o **Game Center**, e os
   jogos ficam lá dentro. O Game Center, por sua vez, aponta de volta
   para cá.

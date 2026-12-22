@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.1.3';
+const VERSION = '1.2.0';
 let APPS = [];
 let layout = 2;
 let filtro = 'Todos';
@@ -19,6 +19,12 @@ function badge(a) {
   if (a.categoria === 'Em breve') return `<span class="badge soon">${esc(a.login)}</span>`;
   if (/^Sem login/.test(a.login)) return `<span class="badge ok">${esc(a.login)}</span>`;
   return `<span class="badge login">${esc(a.login)}</span>`;
+}
+function iconeHTML(a, classe) {
+  if (a.icone) {
+    return `<div class="icon ${classe || ''} ${a.iconeContain ? 'contain' : ''}"><img src="${esc(a.icone)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(iniciais(a.nome))}'"></div>`;
+  }
+  return `<div class="icon ${classe || ''}" style="background:${esc(a.cor)}">${esc(iniciais(a.nome))}</div>`;
 }
 function abrir(a) {
   return a.url
@@ -44,7 +50,7 @@ function renderChips() {
 function stage1(apps) {
   return `<div class="grid-icons">${apps.map((a) => `
     <div class="app-tile">
-      <div class="icon" style="background:${esc(a.cor)}">${esc(iniciais(a.nome))}</div>
+      ${iconeHTML(a)}
       <h3>${esc(a.nome)}</h3>${badge(a)}
       <div style="margin-top:10px">${abrir(a)}</div>
     </div>`).join('')}</div>`;
@@ -52,7 +58,7 @@ function stage1(apps) {
 function stage2(apps) {
   return `<div class="store-grid">${apps.map((a) => `
     <article class="store-card">
-      <div class="icon lg" style="background:${esc(a.cor)}">${esc(iniciais(a.nome))}</div>
+      ${iconeHTML(a, 'lg')}
       <div>
         <h3>${esc(a.nome)} ${a.versao ? `<small>${esc(a.versao)}</small>` : ''}</h3>
         <p>${esc(a.descricao)}</p>
@@ -79,7 +85,7 @@ function stage3(apps) {
       </div>
       <div class="rows">${apps.map((a) => `
         <div class="row">
-          <div class="icon sm" style="background:${esc(a.cor)}">${esc(iniciais(a.nome))}</div>
+          ${iconeHTML(a, 'sm')}
           <div class="grow"><h3>${esc(a.nome)} ${a.versao ? `<small>${esc(a.versao)}</small>` : ''}</h3><p>${esc(a.descricao)}</p></div>
           ${badge(a)}${abrir(a)}
         </div>`).join('')}</div>
