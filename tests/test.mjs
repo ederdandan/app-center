@@ -52,3 +52,9 @@ console.log('OK v1.1.0 — layout nos Ajustes, cores, usuário com foto e GoatCo
 
 assert.ok(!html.includes('class="hero"'), 'sem o bloco "Todos os apps, num lugar só"');
 console.log('OK v1.1.1 — bloco inicial removido.');
+
+// v1.1.2: sem mistura pagina nova + script velho
+assert.ok(html.includes('app.js?v=1.1.2') && html.includes('style.css?v=1.1.2'), 'casca com versao na URL');
+const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+assert.ok(sw.includes('ac-v4') && !sw.includes('caches.match(e.request).then((r) => r || fetch'), 'SW rede-primeiro para tudo');
+console.log('OK v1.1.2 — cache sem mistura de versoes.');

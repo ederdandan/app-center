@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 let APPS = [];
 let layout = 2;
 let filtro = 'Todos';
@@ -137,7 +137,7 @@ let rascunho = null; // {nome, foto, cor} enquanto o diálogo está aberto
 
 function avatarHTML(u, classe) {
   if (u && u.foto) return `<span class="avatar ${classe || ''}"><img src="${u.foto}" alt=""></span>`;
-  const letra = u && u.nome ? esc(u.nome.trim()[0].toUpperCase()) : '?';
+  const letra = u && u.nome ? esc(u.nome.trim()[0].toUpperCase()) : '+';
   const cor = (u && u.cor) || '#4361ee';
   return `<span class="avatar ${classe || ''}" style="background:${esc(cor)}">${letra}</span>`;
 }
@@ -261,8 +261,8 @@ $('update-btn').addEventListener('click', async () => {
 
 async function init() {
   $('version').textContent = 'v' + VERSION;
-  aplicarCorDestaque(corDestaque());
-  renderUsuario();
+  try { aplicarCorDestaque(corDestaque()); } catch (e) {}
+  try { renderUsuario(); } catch (e) {}
   try {
     const r = await fetch('apps.json', {cache: 'no-cache'});
     if (!r.ok) throw new Error(r.status);
