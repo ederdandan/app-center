@@ -49,3 +49,6 @@ const js = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 assert.ok(js.includes("localStorage.setItem('ac_user'"), 'usuário salvo só no aparelho');
 assert.ok(js.includes("localStorage.setItem('ac_accent'"), 'cor de destaque salva no aparelho');
 console.log('OK v1.1.0 — layout nos Ajustes, cores, usuário com foto e GoatCounter.');
+
+assert.ok(!html.includes('class="hero"'), 'sem o bloco "Todos os apps, num lugar só"');
+console.log('OK v1.1.1 — bloco inicial removido.');

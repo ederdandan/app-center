@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'ac-v2';
+const VERSION = 'ac-v3';
 const SHELL = VERSION + '-shell';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'apps.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 

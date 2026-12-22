@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 let APPS = [];
 let layout = 2;
 let filtro = 'Todos';
@@ -146,11 +146,9 @@ function renderUsuario() {
   if (usuario && usuario.nome) {
     btn.innerHTML = avatarHTML(usuario) + `<span class="user-name">${esc(usuario.nome)}</span>`;
     btn.setAttribute('aria-label', 'Usuário: ' + usuario.nome + ' — editar');
-    $('hero-title').textContent = 'Olá, ' + usuario.nome.split(' ')[0] + '!';
   } else {
     btn.innerHTML = avatarHTML(null) + '<span class="user-name">Criar usuário</span>';
     btn.setAttribute('aria-label', 'Criar usuário');
-    $('hero-title').textContent = 'Todos os apps, num lugar só';
   }
 }
 function renderPreview() {
