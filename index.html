@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="noite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App-Center — todos os apps num lugar só</title>
+<meta name="description" content="Ferramentas, apps católicos, jogos e sites num lugar só. A maioria abre direto, sem login.">
+<meta name="theme-color" content="#0f1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App-Center">
+<script>
+try{
+  var t=localStorage.getItem('ac_theme'); if(t)document.documentElement.dataset.theme=t;
+  var f=localStorage.getItem('ac_font'); if(f)document.documentElement.style.fontSize=f+'%';
+}catch(e){}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="./" aria-label="App-Center — início">
+    <span class="logo-mark" aria-hidden="true">A</span>
+    <span>App<span class="logo-accent">-Center</span></span>
+  </a>
+  <label class="search">
+    <span class="sr-only">Buscar app</span>
+    <input id="q" type="search" placeholder="Buscar app… ex.: PDF, catecismo, molde" autocomplete="off" enterkeyhint="search">
+  </label>
+  <button id="ajustes-btn" class="btn btn-ghost" type="button">Ajustes</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Todos os apps, num lugar só</h1>
+    <p>Ferramentas, apps católicos, jogos e sites. A maioria abre direto, sem login e sem instalar nada. Os jogos ficam dentro do <strong>Game Center</strong>.</p>
+    <div class="layout-switch" role="group" aria-label="Layout">
+      <span>Layout</span>
+      <button type="button" data-layout="1">1 · Gaveta</button>
+      <button type="button" data-layout="2">2 · Vitrine</button>
+      <button type="button" data-layout="3">3 · Central</button>
+    </div>
+  </section>
+
+  <nav id="chips" class="chips" aria-label="Categorias"></nav>
+  <section id="stage" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>Nenhum app com esse nome nessa categoria.</p>
+  <div id="error" class="empty" hidden>
+    <p>Não consegui carregar a lista de apps.</p>
+    <button id="retry" class="btn" type="button">Tentar de novo</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>App-Center <strong id="version">v1.0.0</strong></span>
+  <span aria-hidden="true">·</span>
+  <a href="https://ederdandan.github.io/game-center/">Game Center</a>
+  <span aria-hidden="true">·</span>
+  <span>Feito por EderDandan</span>
+</footer>
+
+<dialog id="ajustes" class="dlg" aria-labelledby="aj-title">
+  <form method="dialog">
+    <h2 id="aj-title">Ajustes</h2>
+    <div class="field">
+      <span>Tema</span>
+      <div class="opt-row" id="theme-row">
+        <button type="button" data-theme="noite">Noite</button>
+        <button type="button" data-theme="claro">Claro</button>
+        <button type="button" data-theme="dos">DOS Tela Verde</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Tamanho da fonte</span>
+      <div class="opt-row" id="font-row">
+        <button type="button" data-font="100">100%</button>
+        <button type="button" data-font="115">115%</button>
+        <button type="button" data-font="130">130%</button>
+      </div>
+    </div>
+    <div class="field">
+      <span>Atualização</span>
+      <button id="update-btn" class="btn" type="button">Buscar atualização</button>
+      <p id="update-msg" class="sub" role="status"></p>
+    </div>
+    <div class="dlg-actions"><button class="btn btn-primary" type="submit">Fechar</button></div>
+  </form>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
