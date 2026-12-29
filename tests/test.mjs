@@ -55,9 +55,9 @@ assert.ok(!html.includes('class="hero"'), 'sem o bloco "Todos os apps, num lugar
 console.log('OK v1.1.1 — bloco inicial removido.');
 
 // v1.1.2: sem mistura pagina nova + script velho
-assert.ok(html.includes('app.js?v=1.4.0') && html.includes('style.css?v=1.4.0'), 'casca com versao na URL');
+assert.ok(html.includes('app.js?v=1.4.1') && html.includes('style.css?v=1.4.1'), 'casca com versao na URL');
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-assert.ok(sw.includes('ac-v8') && !sw.includes('caches.match(e.request).then((r) => r || fetch'), 'SW rede-primeiro para tudo');
+assert.ok(sw.includes('ac-v9') && !sw.includes('caches.match(e.request).then((r) => r || fetch'), 'SW rede-primeiro para tudo');
 console.log('OK v1.1.2 — cache sem mistura de versoes.');
 
 assert.ok(apps.find((a)=>a.nome==='Santo Terço').url.includes('santo-terco'), 'Santo Terço com link pro site');
@@ -79,3 +79,8 @@ console.log('OK v1.4.0 — Amigos da Viola e publicados antigos no App-Center.')
 
 assert.ok(apps.filter((a) => a.url && a.icone).length >= 45, 'maioria com icone real');
 console.log('OK v1.4.0 — todos os jogos tambem no App-Center.');
+
+const estilo = apps.find((a) => a.nome === 'Estilo Rush: Duel');
+assert.ok(estilo && estilo.categoria === 'Jogos', 'Estilo Rush na categoria Jogos');
+assert.equal(estilo.url, 'https://ederdandan.github.io/tailor-master-duel/');
+console.log('OK v1.4.1 — Estilo Rush: Duel no App-Center.');
