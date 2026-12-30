@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.4.19';
+const VERSION = '1.4.20';
 let APPS = [];
 let layout = 2;
 let filtro = 'Todos';
